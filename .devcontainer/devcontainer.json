@@ -4,7 +4,9 @@
   "containerEnv": {
     "VERSION": "11"
   },
-  "forwardPorts": [8006],
+  "forwardPorts": [
+    8006
+  ],
   "portsAttributes": {
     "8006": {
       "label": "Web",
@@ -15,5 +17,13 @@
     "onAutoForward": "ignore"
   },
   "dockerComposeFile": "codespaces.yml",
-  "initializeCommand": "docker system prune --all --force"
+  "initializeCommand": "docker system prune --all --force",
+  "features": {
+    "ghcr.io/tailscale/codespace/tailscale": {
+      "version": "latest"
+    }
+  },
+  "runArgs": [
+    "--device=/dev/net/tun"
+  ]
 }
